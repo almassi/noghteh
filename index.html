@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#112a27"><meta name="description" content="جعبه‌ابزار نقشه‌برداری همراه">
+  <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+  <title>نقطه | دستیار نقشه‌برداری</title>
+</head>
+<body>
+<div class="app-shell">
+  <div class="menu-backdrop" id="menu-backdrop" hidden></div>
+  <aside class="sidebar" id="app-menu" role="dialog" aria-modal="true" aria-labelledby="menu-title" hidden>
+    <div class="drawer-header"><div class="drawer-brand"><span class="brand-mark" aria-hidden="true">✳</span><span><strong id="menu-title">نقطه</strong><small>دستیار نقشه‌برداری</small></span></div><button type="button" class="drawer-close" id="close-menu" aria-label="بستن منو">×</button></div>
+    <div class="sidebar-label">منوی برنامه</div>
+    <nav aria-label="ابزارهای برنامه">
+      <a href="#dashboard" class="nav-link active" data-page="dashboard"><span aria-hidden="true">◫</span> صفحه نخست</a>
+      <a href="#points" class="nav-link" data-page="points"><span aria-hidden="true">⌖</span> برداشت نقاط</a>
+      <a href="#converter" class="nav-link" data-page="converter"><span aria-hidden="true">⇄</span> تبدیل مختصات</a>
+      <a href="#compass" class="nav-link" data-page="compass"><span aria-hidden="true">◎</span> قطب‌نما</a>
+      <a href="#photos" class="nav-link" data-page="photos"><span aria-hidden="true">▣</span> عکس‌های مکانی</a>
+    </nav>
+    <div class="sidebar-bottom"><span class="online-dot"></span><span>همراه شما در میدان<small>ابزارها به‌تدریج کامل‌تر می‌شوند.</small></span></div>
+  </aside>
+  <main>
+    <header class="topbar">
+      <button class="menu-toggle" id="menu-toggle" type="button" aria-label="باز کردن منو" aria-controls="app-menu" aria-expanded="false"><span></span><span></span><span></span></button>
+      <a class="header-brand" href="#dashboard"><span class="header-brand-mark">✳</span><span><strong>نقطه</strong><small id="page-title">صفحه نخست</small></span></a>
+      <div class="top-actions"><span class="status-pill"><i></i><span id="network-status">آنلاین</span></span><button class="icon-button" id="install-button" hidden title="نصب برنامه" aria-label="نصب برنامه">↓</button></div>
+    </header>
+    <div class="content">
+      <section class="page active" id="dashboard">
+        <div class="welcome">
+          <div class="welcome-top"><span class="welcome-overline"><span></span> همراه کار میدانی شما</span><span class="welcome-index">FIELD TOOLKIT / 01</span></div>
+          <div class="welcome-copy">
+            <div class="welcome-icon" aria-hidden="true"><span>✳</span></div>
+            <div class="welcome-label">به نقطه خوش آمدید</div>
+            <h1>هر نقطه،<br><em>شروع یک مسیر.</em></h1>
+            <p>ابزارهای نقشه‌برداری مورد نیازتان را همیشه همراه داشته باشید؛ از ثبت موقعیت تا تبدیل مختصات.</p>
+            <a class="button welcome-button" href="#converter">شروع با تبدیل مختصات <span>←</span></a>
+            <button type="button" class="welcome-menu-button" id="welcome-menu">مشاهده همه ابزارها <span>↙</span></button>
+          </div>
+          <div class="welcome-art" aria-hidden="true"><span class="welcome-art-ring"></span><span class="welcome-art-ring second"></span><span class="welcome-art-cross">⌖</span><span class="welcome-art-coordinate">35° 41′ N<br>51° 23′ E</span></div>
+          <div class="welcome-footer"><span><i></i> ساخته شده برای میدان</span><span>WGS84 · UTM · GPS</span></div>
+        </div>
+        <div class="quick-tools-heading"><div><span class="section-kicker">QUICK ACCESS</span><h2>دسترسی سریع</h2></div><span>ابزارهای شما <b>↙</b></span></div>
+        <div class="quick-tools">
+          <a class="quick-tool" href="#converter"><span class="tool-icon sand">⇄</span><span><strong>تبدیل مختصات</strong><small>جغرافیایی و UTM</small></span><b>←</b></a>
+          <a class="quick-tool" href="#points"><span class="tool-icon mint">⌖</span><span><strong>برداشت نقاط</strong><small>ثبت موقعیت فعلی</small></span><b>←</b></a>
+          <a class="quick-tool" href="#compass"><span class="tool-icon blue">◎</span><span><strong>قطب‌نما</strong><small>پیدا کردن جهت</small></span><b>←</b></a>
+          <a class="quick-tool" href="#photos"><span class="tool-icon peach">▣</span><span><strong>عکس‌های مکانی</strong><small>ثبت تصویر و موقعیت</small></span><b>←</b></a>
+        </div>
+      </section>
+      <section class="page" id="points"><div class="page-heading"><span class="section-kicker">FIELD NOTES / 01</span><h1>برداشت نقاط GPS</h1><p>موقعیت فعلی را ثبت کنید و خروجی نقاط را همراه داشته باشید.</p></div><div class="workspace"><div class="panel"><div class="panel-heading"><div><h2>ثبت نقطه جدید</h2><p>برای دریافت موقعیت، دسترسی مکان را فعال کنید.</p></div><span class="tool-icon mint">⌖</span></div><label>نام نقطه<input id="point-name" placeholder="مثلاً نقطه ۱"></label><button class="button primary" id="capture-point">دریافت موقعیت و ثبت نقطه <span>←</span></button><p class="feedback" id="point-feedback" role="status"></p></div><div class="panel"><div class="panel-heading"><div><h2>نقاط ثبت‌شده <span class="count" id="point-count">۰</span></h2><p>اطلاعات روی همین دستگاه ذخیره می‌شود.</p></div><button class="button outline small" id="export-points">خروجی CSV</button></div><div id="points-list" class="item-list"></div></div></div></section>
+      <section class="page" id="converter">
+        <div class="page-heading"><span class="section-kicker">COORDINATES / 02</span><h1>تبدیل مختصات</h1><p>تبدیل دوطرفه بر اساس بیضوی WGS84 و محاسبه ضریب مقیاس UTM.</p></div>
+        <div class="panel converter-panel">
+          <div class="tabs converter-tabs" role="tablist" aria-label="جهت تبدیل">
+            <button type="button" id="forward-tab" class="tab active" data-mode="forward" role="tab" aria-selected="true" aria-controls="forward-fields">جغرافیایی به UTM</button>
+            <button type="button" id="inverse-tab" class="tab" data-mode="inverse" role="tab" aria-selected="false" aria-controls="inverse-fields">UTM به جغرافیایی</button>
+          </div>
+          <div id="forward-fields" role="tabpanel" aria-labelledby="forward-tab">
+            <div class="converter-title"><div><h2>مختصات جغرافیایی</h2><p>مختصات را وارد کنید یا از موقعیت فعلی بگیرید.</p></div><button type="button" class="location-button" id="converter-location">⌖ <span>موقعیت من</span></button></div>
+            <div class="format-control"><span>شیوه ورود</span><div class="format-options"><label><input type="radio" name="input-format" value="decimal" checked> اعشاری</label><label><input type="radio" name="input-format" value="dms"> درجه، دقیقه، ثانیه</label></div></div>
+            <form id="forward-form" novalidate>
+              <div id="decimal-fields" class="coordinate-grid">
+                <label>عرض جغرافیایی <span class="field-unit">درجه</span><input id="latitude" type="text" inputmode="decimal" dir="ltr" value="35.6892"></label>
+                <label>طول جغرافیایی <span class="field-unit">درجه</span><input id="longitude" type="text" inputmode="decimal" dir="ltr" value="51.3890"></label>
+              </div>
+              <div id="dms-fields" hidden>
+                <fieldset class="dms-group"><legend>عرض جغرافیایی</legend><div class="dms-grid">
+                  <label>درجه<input id="lat-degrees" type="text" inputmode="numeric" dir="ltr" aria-label="درجه عرض جغرافیایی"></label>
+                  <label>دقیقه<input id="lat-minutes" type="text" inputmode="numeric" dir="ltr" aria-label="دقیقه عرض جغرافیایی"></label>
+                  <label>ثانیه<input id="lat-seconds" type="text" inputmode="decimal" dir="ltr" aria-label="ثانیه عرض جغرافیایی"></label>
+                  <label>جهت<select id="lat-direction"><option value="N">شمالی</option><option value="S">جنوبی</option></select></label>
+                </div></fieldset>
+                <fieldset class="dms-group"><legend>طول جغرافیایی</legend><div class="dms-grid">
+                  <label>درجه<input id="lon-degrees" type="text" inputmode="numeric" dir="ltr" aria-label="درجه طول جغرافیایی"></label>
+                  <label>دقیقه<input id="lon-minutes" type="text" inputmode="numeric" dir="ltr" aria-label="دقیقه طول جغرافیایی"></label>
+                  <label>ثانیه<input id="lon-seconds" type="text" inputmode="decimal" dir="ltr" aria-label="ثانیه طول جغرافیایی"></label>
+                  <label>جهت<select id="lon-direction"><option value="E">شرقی</option><option value="W">غربی</option></select></label>
+                </div></fieldset>
+              </div>
+              <p class="coordinate-hint">نمونه اولیه مربوط به تهران است؛ ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
+              <p class="feedback" id="forward-feedback" role="status"></p>
+              <button class="button primary convert-button" type="submit">تبدیل به UTM <span>←</span></button>
+            </form>
+            <div id="forward-result" class="conversion-result" hidden aria-live="polite"><div class="result-heading"><h2>نتیجه تبدیل</h2><span>UTM / WGS84</span></div><div id="forward-result-rows" class="results"></div><p class="coordinate-hint">ضریب مقیاس شبکه در نقطه است و اثر ارتفاع را شامل نمی‌شود.</p></div>
+          </div>
+          <div id="inverse-fields" role="tabpanel" aria-labelledby="inverse-tab" hidden>
+            <div class="converter-title"><div><h2>مختصات UTM</h2><p>شرقی و شمالی را بر حسب متر وارد کنید.</p></div></div>
+            <form id="inverse-form" novalidate>
+              <div class="coordinate-grid">
+                <label>شرقی <span class="field-unit">متر</span><input id="easting" type="text" inputmode="decimal" dir="ltr" value="535196.782"></label>
+                <label>شمالی <span class="field-unit">متر</span><input id="northing" type="text" inputmode="decimal" dir="ltr" value="3949546.789"></label>
+                <label>زون<input id="zone" type="text" inputmode="numeric" dir="ltr" value="39"></label>
+                <label>نیمکره<select id="hemisphere"><option value="N">شمالی</option><option value="S">جنوبی</option></select></label>
+              </div>
+              <p class="coordinate-hint">مقادیر اولیه نمونه‌ای از تهران هستند؛ ارقام فارسی و انگلیسی پذیرفته می‌شوند.</p>
+              <p class="feedback" id="inverse-feedback" role="status"></p>
+              <button class="button primary convert-button" type="submit">تبدیل به جغرافیایی <span>←</span></button>
+            </form>
+            <div id="inverse-result" class="conversion-result" hidden aria-live="polite"><div class="result-heading"><h2>نتیجه تبدیل</h2><span>WGS84</span></div>
+              <div class="format-control result-format"><span>شیوه نمایش</span><div class="format-options"><label><input type="radio" name="output-format" value="decimal" checked> اعشاری</label><label><input type="radio" name="output-format" value="dms"> درجه، دقیقه، ثانیه</label></div></div>
+              <div id="inverse-result-rows" class="results"></div><p class="coordinate-hint">ضریب مقیاس شبکه در نقطه است و اثر ارتفاع را شامل نمی‌شود.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="page" id="compass">
+        <div class="page-heading compass-heading"><span class="section-kicker">DIRECTION / 03</span><h1>قطب‌نما و تراز</h1><p>گوشی را افقی و در حالت عمودی صفحه نگه دارید.</p></div>
+        <div class="compass-workspace">
+          <div class="panel compass-main">
+            <div class="compass-topline"><span class="compass-live"><i></i> جهت‌یابی</span><button class="compass-help-link" type="button" id="open-calibration">راهنمای کالیبراسیون ⓘ</button></div>
+            <div class="compass-reading"><strong id="bearing">—°</strong><span id="bearing-direction">در انتظار جهت</span></div>
+            <p class="compass-reference" id="compass-reference">مرجع شمال توسط مرورگر مشخص نشده است</p>
+            <div class="compass-instrument" aria-label="نمای قطب‌نما"><span class="compass-pointer"></span><div class="compass-dial" id="compass-dial" aria-hidden="true"><div class="compass-ticks" id="compass-ticks"></div><span class="dial-label dial-n">N</span><span class="dial-label dial-e">E</span><span class="dial-label dial-s">S</span><span class="dial-label dial-w">W</span><span class="dial-small dial-ne">NE</span><span class="dial-small dial-se">SE</span><span class="dial-small dial-sw">SW</span><span class="dial-small dial-nw">NW</span></div><div class="compass-dial-center"><span>✳</span></div></div>
+            <p class="compass-message" id="compass-status" role="status">برای شروع، دسترسی حسگرها را فعال کنید.</p>
+            <button class="button primary compass-start" id="start-compass" type="button">فعال‌سازی حسگرها <span>←</span></button>
+            <div class="compass-location" id="compass-location-row" hidden><span>⌖</span><div><strong>موقعیت فعلی</strong><small id="compass-coordinates" dir="ltr"></small></div></div>
+          </div>
+          <div class="compass-cards">
+            <div class="panel compass-info-card" id="magnetic-card"><div class="info-card-heading"><div><span class="info-overline">MAGNETIC FIELD</span><h2>میدان مغناطیسی</h2></div><span class="info-icon">⊙</span></div><div class="info-value"><strong id="magnetic-value">—</strong><span>µT</span></div><p id="magnetic-status">در انتظار فعال‌سازی حسگرها</p></div>
+            <div class="panel compass-info-card" id="level-card"><div class="info-card-heading"><div><span class="info-overline">DEVICE LEVEL</span><h2>تراز و شیب</h2></div><span class="info-icon">◉</span></div><div class="level-layout"><div class="level-bubble" id="level-bubble" aria-label="تراز تقریبی"><span></span><i id="level-indicator" hidden></i></div><div class="level-numbers" dir="ltr"><span>X <strong id="tilt-x">—°</strong></span><span>Y <strong id="tilt-y">—°</strong></span><span id="slope-row">∠ <strong id="tilt-slope">—°</strong></span></div></div><p id="level-status">در انتظار داده حسگر</p><div class="level-actions" id="level-actions"><button class="mini-action" id="level-calibrate" type="button" disabled>صفر کردن تراز</button><button class="mini-action" id="level-reset" type="button" disabled>حذف اصلاح</button></div></div>
+          </div>
+          <details class="panel compass-details" id="calibration-help"><summary>راهنمای کالیبراسیون و وضعیت حسگرها</summary><div class="details-content"><p>گوشی را از اجسام فلزی، آهن‌ربا و کابل برق دور کنید. برای کالیبره شدن قطب‌نمای گوشی، دستگاه را چند بار در سه جهت بچرخانید یا به شکل عدد ۸ حرکت دهید.</p><p>برای اصلاح تراز، گوشی را روی سطح مرجع قرار دهید و «صفر کردن تراز» را بزنید. این اصلاح تقریبی و مخصوص همین نشست است.</p><div class="sensor-list"><div><span>جهت و تراز</span><strong id="orientation-sensor-status">فعال نشده</strong></div><div><span>میدان مغناطیسی</span><strong id="magnetic-sensor-status">فعال نشده</strong></div></div><p>مرورگر ممکن است مقدار میدان یا دقت حسگر را در اختیار برنامه نگذارد. شمال حقیقی و دقت کالیبراسیون بدون داده معتبر قابل تعیین نیستند.</p></div></details>
+          <details class="panel compass-details"><summary>تنظیمات</summary><div class="details-content"><label class="setting-row"><span><strong>نمایش تراز</strong><small>نمایش حباب و محورهای شیب</small></span><input id="show-level" type="checkbox" role="switch" checked></label><label class="setting-row"><span><strong>نمایش اصلاح تراز</strong><small>دکمه‌های صفر و حذف اصلاح</small></span><input id="show-level-correction" type="checkbox" role="switch" checked></label><label class="setting-row"><span><strong>نمایش زاویه شیب</strong><small>زاویه نسبت به سطح مرجع</small></span><input id="show-slope" type="checkbox" role="switch" checked></label><label class="setting-row"><span><strong>نمایش میدان مغناطیسی</strong><small>در صورت پشتیبانی مرورگر</small></span><input id="show-magnetic" type="checkbox" role="switch" checked></label><label class="setting-row"><span><strong>روشن نگه داشتن صفحه</strong><small>هنگام باز بودن قطب‌نما</small></span><input id="keep-awake" type="checkbox" role="switch"></label><button class="button outline compass-location-button" id="compass-get-location" type="button">⌖ دریافت موقعیت فعلی</button><p class="coordinate-hint">موقعیت فقط پس از اجازه شما دریافت می‌شود؛ این کار شمال حقیقی را محاسبه نمی‌کند.</p><p id="compass-settings-status" class="feedback" role="status"></p></div></details>
+        </div>
+      </section>
+      <section class="page" id="photos"><div class="page-heading"><span class="section-kicker">PHOTO LOG / 04</span><h1>عکس‌های مکانی</h1><p>عکس و مختصات فعلی را کنار هم برای مستندسازی نگه دارید.</p></div><div class="workspace"><div class="panel"><div class="panel-heading"><div><h2>ثبت عکس جدید</h2><p>در گوشی، با دکمه زیر دوربین را باز کنید. پس از عکاسی، موقعیت فعلی دریافت و همراه عکس ذخیره می‌شود.</p></div><span class="tool-icon peach">▣</span></div><label>عنوان عکس<input id="photo-name" placeholder="مثلاً محل برداشت"></label><label class="button primary camera-button" for="photo-file">باز کردن دوربین و گرفتن عکس <span>←</span></label><input id="photo-file" class="visually-hidden" type="file" accept="image/*" capture="environment"><button class="button outline small" id="capture-photo" type="button" hidden>تلاش دوباره برای ثبت موقعیت</button><p class="feedback" id="photo-feedback" role="status"></p><p class="hint">مکان پس از بازگشت از دوربین دریافت می‌شود و در برنامه کنار عکس ذخیره می‌شود؛ فایل عکس و EXIF آن تغییر نمی‌کنند.</p></div><div class="panel"><div class="panel-heading"><div><h2>عکس‌های ثبت‌شده <span class="count" id="photo-count">۰</span></h2><p>عکس‌ها فقط روی همین دستگاه نگهداری می‌شوند.</p></div></div><div id="photos-list" class="item-list"></div></div></div></section>
+    </div><footer><span>نقطه <span>✳</span> دستیار کوچک شما در مسیرهای بزرگ</span><span>طراحی شده برای کار در میدان</span></footer>
+  </main>
+</div><script src="app.js" defer></script>
+</body></html>
